@@ -98,7 +98,7 @@ template <class F>
 inline void draw(F& frame, const i32* s, const Moment& moment) {
     // The rig's own handle, and the wave it would strike, give way to this view's.
     for (u32 n = art_first; n < F::node_count; ++n)
-        if (frame.nodes[n].shade == fill5 && frame.nodes[n].paint == fill_and_stroke) hide(frame, n);
+        if (frame.nodes[n].shade == fill5 && frame.nodes[n].paint == opxy::draw::Paint::fill_and_stroke) hide(frame, n);
         else if (frame.nodes[n].shade == line) hide(frame, n);
     const u32 cons = (static_cast<u32>(md::positive(s[CONS])) >> 16) * 21u >> 15;
     const bool sing = s[VSW] >= half || cons == 0;
@@ -119,7 +119,7 @@ inline void draw(F& frame, const i32* s, const Moment& moment) {
             outline(cross, plus, 12, key);
         }
         show_path(frame, contour, 106, 80, dim, 2 * unit);
-        place(frame, handle_a, sx(0) + px, sy(0) + py, unit, fill5, fill_and_stroke);
+        place(frame, handle_a, sx(0) + px, sy(0) + py, unit, fill5, opxy::draw::Paint::fill_and_stroke);
     }
 
     // The syllable on one path: the consonant's letters, then the nearest vowel.
@@ -154,7 +154,7 @@ inline void draw(F& frame, const i32* s, const Moment& moment) {
             // The dots of i and j: two of the readout's bars, small.
             if ((text[k] == 'i' || text[k] == 'j') && dots < 2) {
                 const i32 dx = text[k] == 'i' ? 4 : 5;
-                place(frame, digit_first + 3 * dots, x0 + dx * 2276, sy(0) + 17067 + 2276, 400, label, stroke);
+                place(frame, digit_first + 3 * dots, x0 + dx * 2276, sy(0) + 17067 + 2276, 400, label, opxy::draw::Paint::stroke);
                 ++dots;
             }
         }

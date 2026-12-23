@@ -1,5 +1,5 @@
 {
-  "schema": 1,
+  "schema": 2,
   "id": "mmsin",
   "name": "GND-SIN",
   "parameters": [
@@ -12,8 +12,10 @@
         "minimum": 0,
         "maximum": 1
       },
-      "display": "percent",
-      "absent": true
+      "absent": true,
+      "slot": 0,
+      "unit": "none",
+      "caption": "stock00to99"
     },
     {
       "id": "empty2",
@@ -24,8 +26,10 @@
         "minimum": 0,
         "maximum": 1
       },
-      "display": "percent",
-      "absent": true
+      "absent": true,
+      "slot": 1,
+      "unit": "none",
+      "caption": "stock00to99"
     },
     {
       "id": "empty3",
@@ -36,8 +40,10 @@
         "minimum": 0,
         "maximum": 1
       },
-      "display": "percent",
-      "absent": true
+      "absent": true,
+      "slot": 2,
+      "unit": "none",
+      "caption": "stock00to99"
     },
     {
       "id": "tune",
@@ -48,7 +54,9 @@
         "minimum": 0,
         "maximum": 1
       },
-      "display": "percent"
+      "slot": 3,
+      "unit": "none",
+      "caption": "stock00to99"
     }
   ],
   "presets": {
@@ -71,5 +79,30 @@
       "texts": 0,
       "palette": 16
     }
+  },
+  "savedOrder": {
+    "parameters": [
+      [
+        "empty1",
+        true,
+        []
+      ],
+      [
+        "empty2",
+        true,
+        []
+      ],
+      [
+        "empty3",
+        true,
+        []
+      ],
+      [
+        "tune",
+        false,
+        []
+      ]
+    ],
+    "shift": []
   }
 }

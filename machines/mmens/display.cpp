@@ -10,17 +10,22 @@ inline void display_reset(DisplayState& state) {
     state.header.reset();
 }
 
-inline void display(DisplayState& state, const opxy::draw::Input& input, Frame& frame) {
+inline void display(DisplayState& state, const opxy::SynthScreenInput& input, Frame& frame) {
     md::view::begin(frame, input);
     state.hit.update(input);
-    const md::view::Moment moment = {state.hit.age, input.reduced_motion, state.hit.quiet, md::view::amp_of(input)};
-    md::rig::draw(frame, art::parts, art::effects, art::members, art::machines[0], input.slots, moment);
-    md::swave_ens::view(frame, input.slots, moment);
-    // The header last: both pages, the one the encoders edit on its bar.
-    static const char* const titles[8] = {"pch2", "pch3", "pch4", "wave", "pw", "chrl", "chrw", "tune"};
-    static const opxy::u8 pages[2][4] = {{0, 1, 2, 3}, {4, 5, 6, 7}};
-    char values[8][opxy::draw::header_capacity];
-    for (u32 i = 0; i < 8; ++i) md::view::value127(values[i], opxy::draw::header_capacity, input.slots[i]);
-    opxy::draw::page_header(state.header, input, frame, titles, values, header_node, pages);
+    const md::view::Moment moment = {state.hit.age, input.reducedMotion(), state.hit.quiet, md::view::amp_of(input)};
+    const auto slots = input.slots();
+    md::rig::draw(frame, art::parts, art::effects, art::members, art::machines[0], slots.data(), moment);
+    md::swave_ens::view(frame, slots.data(), moment);
+
+    // The Monomachine shows the upper seven bits on both rows.
+    opxy::ui::ParameterHeader<params::kTable> header{state.header};
+    for (u32 i = 0; i < params::kTable.kMainCount; ++i) {
+        const auto id = static_cast<params::Id>(i);
+        char value[opxy::draw::header_capacity];
+        md::view::value127(value, sizeof(value), input.normalized(id).toQ31());
+        header.setCaption(id, value);
+    }
+    header.draw(input, frame, header_node);
 }
 }

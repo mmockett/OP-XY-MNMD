@@ -28,7 +28,7 @@
 // ones, as on a drum machine. All three sit 12 dB over the emulator's main mix (the
 // other P-I machines 2 dB): the Machinedrum leaves its cymbals far under its drums,
 // and a kit of them should stay balanced.
-#include <opxy/audio.hpp>
+#include <opxy/hardware/AudioFormat.hpp>
 #include "md_dsp.hpp"
 #include "md_modal.hpp"
 

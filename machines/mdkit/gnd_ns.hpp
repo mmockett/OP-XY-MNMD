@@ -1,6 +1,6 @@
 #pragma once
 // GND-NS: the sound, a module any engine can hold (docs/VOICES.md).
-#include <opxy/audio.hpp>
+#include <opxy/hardware/AudioFormat.hpp>
 #include "md_dsp.hpp"
 
 // White noise in the manner of the Machinedrum's GND-NS, written from scratch

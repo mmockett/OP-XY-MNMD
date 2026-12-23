@@ -1,6 +1,6 @@
 #pragma once
 // TRX-B2: the sound, a module any engine can hold (docs/VOICES.md).
-#include <opxy/audio.hpp>
+#include <opxy/hardware/AudioFormat.hpp>
 #include "md_dsp.hpp"
 
 

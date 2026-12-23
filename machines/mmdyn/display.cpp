@@ -10,17 +10,17 @@ inline void display_reset(DisplayState& state) {
     state.header.reset();
 }
 
-inline void display(DisplayState& state, const opxy::draw::Input& input, Frame& frame) {
+inline void display(DisplayState& state, const opxy::SynthScreenInput& input, Frame& frame) {
     md::view::begin(frame, input);
     state.hit.update(input);
-    const md::view::Moment moment = {state.hit.age, input.reduced_motion, state.hit.quiet, md::view::amp_of(input)};
-    md::rig::draw(frame, art::parts, art::effects, art::members, art::machines[0], input.slots, moment);
-    md::fmpdyn::view(frame, input.slots, moment);
+    const md::view::Moment moment = {state.hit.age, input.reducedMotion(), state.hit.quiet, md::view::amp_of(input)};
+    md::rig::draw(frame, art::parts, art::effects, art::members, art::machines[0], input.slots().data(), moment);
+    md::fmpdyn::view(frame, input.slots().data(), moment);
     // The header last: both pages, the one the encoders edit on its bar.
     static const char* const titles[8] = {"1frq", "1fen", "1vol", "1ven", "2frq", "2env", "2fb", "tune"};
     static const opxy::u8 pages[2][4] = {{0, 1, 2, 3}, {4, 5, 6, 7}};
     char values[8][opxy::draw::header_capacity];
-    for (u32 i = 0; i < 8; ++i) md::view::value127(values[i], opxy::draw::header_capacity, input.slots[i]);
+    for (u32 i = 0; i < 8; ++i) md::view::value127(values[i], opxy::draw::header_capacity, input.slots()[i]);
     opxy::draw::page_header(state.header, input, frame, titles, values, header_node, pages);
 }
 }

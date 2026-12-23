@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "sdk": "1.10",
+  "sdk": "^2.0",
   "kind": "synth",
   "description": "The Monomachine's FM+STAT, fitted to the original: two modulators into one carrier, M1 with its decay and feedback.",
   "presetDefaults": {

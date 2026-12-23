@@ -2,7 +2,7 @@
 // FM+STAT, FM+PAR and FM+DYN: the sounds, modules any engine can hold
 // (docs/VOICES.md). Written from scratch in fixed point and fitted to the
 // Monomachine's own behaviour (reference/fit_fmp.py, reference/README.md).
-#include <opxy/audio.hpp>
+#include <opxy/hardware/AudioFormat.hpp>
 #include "md_dsp.hpp"
 
 // What the Monomachine's FM+ machines were found to be: one sine carrier at

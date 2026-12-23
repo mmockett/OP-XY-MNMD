@@ -19,7 +19,7 @@
 //   start at a zero crossing, one sample in, and rise over the first quarter
 //   cycle (first sample / peak 0.06 on EFM-CB, 0.09 on EFM-CP, 0.07 on EFM-SD,
 //   0.05 on EFM-HH): they pass from_zero or fed_start to reset().
-#include <opxy/audio.hpp>
+#include <opxy/hardware/AudioFormat.hpp>
 #include "md_dsp.hpp"
 
 namespace md_mmpar {} namespace md = md_mmpar; namespace md_mmpar {

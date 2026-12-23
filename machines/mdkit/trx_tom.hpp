@@ -13,7 +13,7 @@
 // (the conga's to 0.42) into a 30 Hz high-pass; DTYP raises that high-pass to
 // 260 Hz, thinning the fundamental under the clipped edges. The pitch is the Machinedrum's at middle
 // C; other keys move all of it.
-#include <opxy/audio.hpp>
+#include <opxy/hardware/AudioFormat.hpp>
 #include "md_dsp.hpp"
 
 namespace md_mdkit {} namespace md = md_mdkit; namespace md_mdkit {

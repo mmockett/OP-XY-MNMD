@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "sdk": "1.10",
+  "sdk": "^2.0",
   "kind": "synth",
   "description": "The Monomachine's FM+DYN, fitted to the original: M1 with pitch and depth envelopes, M2 with its decay and feedback.",
   "presetDefaults": {

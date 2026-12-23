@@ -46,7 +46,7 @@ inline void keyboard(F& frame, u32 path, const i32* keys, u32 n) {
         outline(out, p, 64, key);
     }
     show_path(frame, path, 124, 68, thin, 2 * unit);
-    if (n) place(frame, handle_a, xs[0], sy(0) + bottom + 8 * unit, unit, fill5, fill_and_stroke);
+    if (n) place(frame, handle_a, xs[0], sy(0) + bottom + 8 * unit, unit, fill5, opxy::draw::Paint::fill_and_stroke);
 }
 }
 }

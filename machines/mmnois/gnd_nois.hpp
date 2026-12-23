@@ -17,7 +17,7 @@
 // white part through it too: the noise narrows to a band, then a whistle, at
 // the note, so the key and TUNE play a pitch. Its level falls 2 dB over RES at
 // middle C, and the red part's fall across the keyboard flattens as RES rises.
-#include <opxy/audio.hpp>
+#include <opxy/hardware/AudioFormat.hpp>
 #include "md_dsp.hpp"
 
 namespace md_mmnois {} namespace md = md_mmnois; namespace md_mmnois {

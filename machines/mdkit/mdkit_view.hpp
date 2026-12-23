@@ -207,13 +207,13 @@ inline void kdraw(F& f, u32 path, const Pts& q, i32 ox, i32 oy, u32 entry, bool 
         } else outline(f.paths[path], local, n, key);
         f.paths[path].key = key;
     }
-    place(f, path, ox + shift, stage_y * unit + oy, 2 * unit, entry, stroke);
+    place(f, path, ox + shift, stage_y * unit + oy, 2 * unit, entry, opxy::draw::Paint::stroke);
     if (tenths) opxy::draw::turn(f, path, rotated(tenths));
 }
 // A fixed part at (x, y) on the stage (Q10), scaled and turned, in its own shade or another.
 template <class F>
 inline void put_in(F& f, u32 part, i32 x, i32 y, i32 scale, i32 tenths, u32 tone) {
-    place(f, part, x + shift, stage_y * unit + y, scale, tone, tone >= kf_light ? fill_and_stroke : stroke);
+    place(f, part, x + shift, stage_y * unit + y, scale, tone, tone >= kf_light ? opxy::draw::Paint::fill_and_stroke : opxy::draw::Paint::stroke);
     if (tenths) opxy::draw::turn(f, part, rotated(tenths));
 }
 template <class F>
@@ -1213,7 +1213,7 @@ static const Take takes[16] = {
 template <class F>
 inline void put(F& f, u32 part, i32 x, i32 y) {
     const u8 s = part_shade[part - block];
-    place(f, part, x + fig::shift, stage_y * unit + y, unit, s, s >= fig::kf_light ? fill_and_stroke : stroke);
+    place(f, part, x + fig::shift, stage_y * unit + y, unit, s, s >= fig::kf_light ? opxy::draw::Paint::fill_and_stroke : opxy::draw::Paint::stroke);
 }
 
 enum Own { crease, second, stop, snap };

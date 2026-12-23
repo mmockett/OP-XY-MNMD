@@ -58,7 +58,7 @@ struct Pen {
 
 // Writes a pen into a path about (ox, oy) on the stage at scale 2 and shows it.
 template <class F>
-inline void commit(F& frame, u32 path, const Pen& pen, i32 ox, i32 oy, u32 key, u32 tone, Paint paint = stroke) {
+inline void commit(F& frame, u32 path, const Pen& pen, i32 ox, i32 oy, u32 key, u32 tone, Paint paint = opxy::draw::Paint::stroke) {
     typename F::path_type& out = frame.paths[path];
     if (out.key != key && pen.n) {
         Point points[64];

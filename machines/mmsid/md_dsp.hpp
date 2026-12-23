@@ -6,7 +6,7 @@
 // Everything is integer: the OP-XY's Blackfin has no floating point, no divide
 // instruction and no 64-bit helpers in the module. Signals are Q31 and kept well
 // below full scale inside a voice, so sums cannot overflow.
-#include <opxy/q31.hpp>
+#include <opxy/math/Q31.hpp>
 #include "md_tables.hpp"
 
 namespace md_mmsid {} namespace md = md_mmsid; namespace md_mmsid {

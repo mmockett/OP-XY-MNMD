@@ -52,7 +52,7 @@ inline void clap(F& frame, const view::Moment& m) {
     u32 seen = 0;
     for (u32 n = view::art_first; n < F::node_count; ++n)
         if (frame.nodes[n].shade == view::mid && frame.nodes[n].x < opxy::draw::hidden_x * opxy::draw::unit) {
-            if (seen >> 3 == hand) opxy::draw::shade(frame, n, view::line, opxy::draw::stroke);
+            if (seen >> 3 == hand) opxy::draw::shade(frame, n, view::line, opxy::draw::Paint::stroke);
             ++seen;
         }
 }

@@ -12,7 +12,7 @@
 // (voices/<machine>_view.hpp) places them, shapes the four paths and writes
 // the labels. Nothing here allocates or uses floats, and nothing divides at
 // run time but through() (a division a call).
-#include <opxy/draw.hpp>
+#include <opxy/ui/Drawing.hpp>
 #include "md_dsp.hpp"
 
 namespace md_mmens {} namespace md = md_mmens; namespace md_mmens {
@@ -69,7 +69,7 @@ enum Paths : u32 { contour, wave, comb, extra, path_count };
 enum Common : u32 { ring_first = path_count, ring_count = 3, handle_a = ring_first + ring_count, handle_b, cursor,
                     digit_first, digit_segments = 7, digits = 3, art_first = digit_first + digit_segments * digits };
 
-// The track's amp envelope (SDK 1.10's input.amp), as stock OS 1.2.1 plays it
+// The track's amp envelope, as stock OS 1.2.1 plays it
 // (amp_curve.h): a note's motion swells over the attack, falls over the decay to
 // the sustain level while notes are held, and fades over the release after the
 // last one ends, so the screen moves for as long as the sound does
@@ -97,17 +97,17 @@ inline u32 us_of(i32 t) {
 }
 // A Q15 level (0 .. 32768) as Q31.
 inline i32 q31_of(u32 q15) { return q15 >= 32768u ? md::one : static_cast<i32>(q15 << 16); }
-// A template, so an engine that never reads the envelope builds on an SDK before 1.10.
-template <class In>
-inline Amp amp_of(const In& input) {
+inline Amp amp_of(const opxy::SynthScreenInput& input) {
     Amp a = {0, 0, 0, 0, 0, 0, 0, 0};
-    if (!envelope_known(input.amp)) return a;   // unqualified: found when used, so older SDKs never need it
+    const auto envelope = input.ampEnvelope();
+    if (!envelope) return a;
+    const auto amp = envelope.value();
     a.known = 1;
     // A sustain under 1/64 is none: such a note dies away while held, and its motion comes home.
-    a.sustain = input.amp.sustain < (1 << 25) ? 0 : input.amp.sustain;
-    a.attack_word = input.amp.attack;
-    a.decay_word = input.amp.decay < least ? least : input.amp.decay;
-    a.release_word = input.amp.release > md::one - least ? md::one - least : input.amp.release;
+    a.sustain = amp.sustain < (1 << 25) ? 0 : amp.sustain;
+    a.attack_word = amp.attack;
+    a.decay_word = amp.decay < least ? least : amp.decay;
+    a.release_word = amp.release > md::one - least ? md::one - least : amp.release;
     a.attack = q10_of(stock_amp::attack_us(a.attack_word));
     a.decay = q10_of(stock_amp::decay_us(a.decay_word, a.sustain));
     a.release = q10_of(stock_amp::release_us(a.release_word));
@@ -199,15 +199,15 @@ struct Hit {
     u32 serial, track, initialized;
     i32 age;
     // Q10 seconds since a note was last held, or since the note started when the
-    // SDK can't say which notes are held (held_notes beyond 128).
+    // SDK can't say which notes are held.
     i32 quiet;
-    bool update(const Input& input) {
-        const bool baseline = !initialized || track != input.track;
-        const bool fresh = !baseline && input.note_serial != serial;
-        const bool held = input.held_notes && input.held_notes <= 128;
-        const i32 step = md::clamp(input.elapsed, 0, 1024);
-        serial = input.note_serial;
-        track = input.track;
+    bool update(const opxy::SynthScreenInput& input) {
+        const bool baseline = !initialized || track != input.track().firmwareIndex();
+        const bool fresh = !baseline && input.noteSerial() != serial;
+        const bool held = input.heldNotes().valueOr(0) != 0;
+        const i32 step = md::clamp(input.elapsed(), 0, 1024);
+        serial = input.noteSerial();
+        track = input.track().firmwareIndex();
         initialized = 1;
         if (baseline) age = quiet = 1 << 20;
         else {
@@ -244,7 +244,7 @@ struct Canvas {
 // Shows a mutable path at its origin on the stage, or hides it.
 template <class F>
 inline void show_path(F& frame, u32 path, i32 x, i32 y, u32 shade_index, i32 scale = unit) {
-    place(frame, path, sx(x), sy(y), scale, shade_index, stroke);
+    place(frame, path, sx(x), sy(y), scale, shade_index, Paint::stroke);
 }
 
 // The device's SVG loader merges points that (nearly) repeat, leaving a path
@@ -417,8 +417,8 @@ inline void words(char* out, const char* a, const char* b = 0, const char* c = 0
 // Each frame starts here: the header shows 0..127 for the four positions, and
 // the paths and common nodes are hidden until a view places them.
 template <class F>
-inline void begin(F& frame, const Input& input) {
-    for (u32 i = 0; i < 4; ++i) value127(frame.header[i], header_capacity, input.parameters[i]);
+inline void begin(F& frame, const opxy::SynthScreenInput& input) {
+    for (u32 i = 0; i < 4; ++i) value127(frame.header[i], header_capacity, input.position(i));
     for (u32 n = 0; n < art_first; ++n) hide(frame, n);
     // Every path needs a shape, used or not.
     for (u32 p = 0; p < path_count; ++p) {
@@ -443,7 +443,7 @@ inline void number(F& frame, i32 x, i32 y, u32 value, u32 tone = label) {
         for (u32 seg = 0; seg < digit_segments; ++seg) {
             const u32 node = digit_first + d * digit_segments + seg;
             if (d < first || !(lit[digits_[d]] & (1u << seg))) { hide(frame, node); continue; }
-            place(frame, node, sx(x + static_cast<i32>(d - first) * 6) + at[seg][0] * (unit / 2), sy(y) + at[seg][1] * (unit / 2), unit, tone, stroke);
+            place(frame, node, sx(x + static_cast<i32>(d - first) * 6) + at[seg][0] * (unit / 2), sy(y) + at[seg][1] * (unit / 2), unit, tone, Paint::stroke);
         }
     }
 }
@@ -452,7 +452,7 @@ inline void number(F& frame, i32 x, i32 y, u32 value, u32 tone = label) {
 template <class F>
 inline void restyle(F& frame, u32 from, u32 to) {
     for (u32 n = art_first; n < F::node_count; ++n)
-        if (frame.nodes[n].shade == from && frame.nodes[n].x < hidden_x * unit) shade(frame, n, to, stroke);
+        if (frame.nodes[n].shade == from && frame.nodes[n].x < hidden_x * unit) shade(frame, n, to, Paint::stroke);
 }
 
 // A cheap geometry key from quantized parameters, never zero.
@@ -477,7 +477,7 @@ inline u32 coded(u32 encoder) { return encoder == 0 ? hollow : encoder == 1 ? so
 // (tenths of a degree, clockwise); a filled tone fills.
 template <class F>
 inline void put(F& f, u32 node, i32 x, i32 y, u32 tone, i32 scale = unit, i32 tenths = 0) {
-    place(f, node, x, stage_y * unit + y, scale, tone, tone >= solid2 ? fill_and_stroke : stroke);
+    place(f, node, x, stage_y * unit + y, scale, tone, tone >= solid2 ? Paint::fill_and_stroke : Paint::stroke);
     if (tenths) opxy::draw::turn(f, node, rotated(tenths));
 }
 }
