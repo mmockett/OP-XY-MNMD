@@ -14,7 +14,7 @@
 // sines one and two octaves down, SUBX a saw an octave down. ENS plays the
 // main oscillator and up to three more at PCH2..4's intervals, each with a
 // chorus of two drifting copies.
-#include <opxy/audio.hpp>
+#include <opxy/hardware/AudioFormat.hpp>
 #include "md_dsp.hpp"
 
 namespace md_mmpulse {} namespace md = md_mmpulse; namespace md_mmpulse {

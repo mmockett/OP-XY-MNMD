@@ -3,7 +3,7 @@
 // the Monomachine (reference/fit_mgnd.py). One slot, TUNE, at the page's end:
 //   -     -     -     -     /  -     -     -     TUNE
 // A pure sine at the played key; TUNE moves it +-2 semitones, as on SuperWave.
-#include <opxy/audio.hpp>
+#include <opxy/hardware/AudioFormat.hpp>
 #include "md_dsp.hpp"
 
 namespace md_mmsin {} namespace md = md_mmsin; namespace md_mmsin {

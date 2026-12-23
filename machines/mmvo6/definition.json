@@ -1,5 +1,5 @@
 {
-  "schema": 1,
+  "schema": 2,
   "id": "mmvo6",
   "name": "VO-6",
   "press": "page",
@@ -13,7 +13,9 @@
         "minimum": 0,
         "maximum": 1
       },
-      "display": "percent"
+      "slot": 0,
+      "unit": "none",
+      "caption": "stock00to99"
     },
     {
       "id": "voc2",
@@ -24,7 +26,9 @@
         "minimum": 0,
         "maximum": 1
       },
-      "display": "percent"
+      "slot": 1,
+      "unit": "none",
+      "caption": "stock00to99"
     },
     {
       "id": "v-sw",
@@ -33,11 +37,19 @@
       "mapping": {
         "kind": "enum",
         "labels": [
-          "OFF",
-          "ON"
+          {
+            "id": "off",
+            "label": "OFF"
+          },
+          {
+            "id": "on",
+            "label": "ON"
+          }
         ]
       },
-      "display": "enum"
+      "slot": 2,
+      "unit": "none",
+      "caption": "enumLabel"
     },
     {
       "id": "voic",
@@ -48,7 +60,9 @@
         "minimum": 0,
         "maximum": 1
       },
-      "display": "percent"
+      "slot": 3,
+      "unit": "none",
+      "caption": "stock00to99"
     },
     {
       "id": "cons",
@@ -57,31 +71,96 @@
       "mapping": {
         "kind": "enum",
         "labels": [
-          "-",
-          "B",
-          "D",
-          "F",
-          "G",
-          "H",
-          "J",
-          "K",
-          "L",
-          "M",
-          "N",
-          "P",
-          "R",
-          "RR",
-          "S",
-          "SJ",
-          "T",
-          "TJ",
-          "TH",
-          "V",
-          "Z"
+          {
+            "id": "choice0",
+            "label": "-"
+          },
+          {
+            "id": "b",
+            "label": "B"
+          },
+          {
+            "id": "d",
+            "label": "D"
+          },
+          {
+            "id": "f",
+            "label": "F"
+          },
+          {
+            "id": "g",
+            "label": "G"
+          },
+          {
+            "id": "h",
+            "label": "H"
+          },
+          {
+            "id": "j",
+            "label": "J"
+          },
+          {
+            "id": "k",
+            "label": "K"
+          },
+          {
+            "id": "l",
+            "label": "L"
+          },
+          {
+            "id": "m",
+            "label": "M"
+          },
+          {
+            "id": "n",
+            "label": "N"
+          },
+          {
+            "id": "p",
+            "label": "P"
+          },
+          {
+            "id": "r",
+            "label": "R"
+          },
+          {
+            "id": "rr",
+            "label": "RR"
+          },
+          {
+            "id": "s",
+            "label": "S"
+          },
+          {
+            "id": "sj",
+            "label": "SJ"
+          },
+          {
+            "id": "t",
+            "label": "T"
+          },
+          {
+            "id": "tj",
+            "label": "TJ"
+          },
+          {
+            "id": "th",
+            "label": "TH"
+          },
+          {
+            "id": "v",
+            "label": "V"
+          },
+          {
+            "id": "z",
+            "label": "Z"
+          }
         ]
       },
-      "display": "enum",
-      "control": 0
+      "control": 0,
+      "slot": 4,
+      "unit": "none",
+      "caption": "enumLabel"
     },
     {
       "id": "clen",
@@ -92,8 +171,10 @@
         "minimum": 0,
         "maximum": 1
       },
-      "display": "percent",
-      "control": 1
+      "control": 1,
+      "slot": 5,
+      "unit": "none",
+      "caption": "stock00to99"
     },
     {
       "id": "cvol",
@@ -104,8 +185,10 @@
         "minimum": 0,
         "maximum": 1
       },
-      "display": "percent",
-      "control": 2
+      "control": 2,
+      "slot": 6,
+      "unit": "none",
+      "caption": "stock00to99"
     },
     {
       "id": "tune",
@@ -116,8 +199,10 @@
         "minimum": 0,
         "maximum": 1
       },
-      "display": "percent",
-      "control": 3
+      "control": 3,
+      "slot": 7,
+      "unit": "none",
+      "caption": "stock00to99"
     }
   ],
   "presets": {
@@ -227,5 +312,75 @@
       "texts": 16,
       "palette": 16
     }
+  },
+  "savedOrder": {
+    "parameters": [
+      [
+        "voc1",
+        false,
+        []
+      ],
+      [
+        "voc2",
+        false,
+        []
+      ],
+      [
+        "v-sw",
+        false,
+        [
+          "off",
+          "on"
+        ]
+      ],
+      [
+        "voic",
+        false,
+        []
+      ],
+      [
+        "cons",
+        false,
+        [
+          "choice0",
+          "b",
+          "d",
+          "f",
+          "g",
+          "h",
+          "j",
+          "k",
+          "l",
+          "m",
+          "n",
+          "p",
+          "r",
+          "rr",
+          "s",
+          "sj",
+          "t",
+          "tj",
+          "th",
+          "v",
+          "z"
+        ]
+      ],
+      [
+        "clen",
+        false,
+        []
+      ],
+      [
+        "cvol",
+        false,
+        []
+      ],
+      [
+        "tune",
+        false,
+        []
+      ]
+    ],
+    "shift": []
   }
 }

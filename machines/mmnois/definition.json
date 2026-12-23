@@ -1,5 +1,5 @@
 {
-  "schema": 1,
+  "schema": 2,
   "id": "mmnois",
   "name": "GND-NOIS",
   "press": "page",
@@ -13,7 +13,9 @@
         "minimum": 0,
         "maximum": 1
       },
-      "display": "percent"
+      "slot": 0,
+      "unit": "none",
+      "caption": "stock00to99"
     },
     {
       "id": "red",
@@ -24,7 +26,9 @@
         "minimum": 0,
         "maximum": 1
       },
-      "display": "percent"
+      "slot": 1,
+      "unit": "none",
+      "caption": "stock00to99"
     },
     {
       "id": "ston",
@@ -33,11 +37,19 @@
       "mapping": {
         "kind": "enum",
         "labels": [
-          "OFF",
-          "ON"
+          {
+            "id": "off",
+            "label": "OFF"
+          },
+          {
+            "id": "on",
+            "label": "ON"
+          }
         ]
       },
-      "display": "enum"
+      "slot": 2,
+      "unit": "none",
+      "caption": "enumLabel"
     },
     {
       "id": "tune",
@@ -48,7 +60,9 @@
         "minimum": 0,
         "maximum": 1
       },
-      "display": "percent"
+      "slot": 3,
+      "unit": "none",
+      "caption": "stock00to99"
     },
     {
       "id": "empty5",
@@ -59,9 +73,11 @@
         "minimum": 0,
         "maximum": 1
       },
-      "display": "percent",
       "absent": true,
-      "control": 0
+      "control": 0,
+      "slot": 4,
+      "unit": "none",
+      "caption": "stock00to99"
     },
     {
       "id": "empty6",
@@ -72,9 +88,11 @@
         "minimum": 0,
         "maximum": 1
       },
-      "display": "percent",
       "absent": true,
-      "control": 2
+      "control": 2,
+      "slot": 5,
+      "unit": "none",
+      "caption": "stock00to99"
     },
     {
       "id": "empty7",
@@ -85,9 +103,11 @@
         "minimum": 0,
         "maximum": 1
       },
-      "display": "percent",
       "absent": true,
-      "control": 3
+      "control": 3,
+      "slot": 6,
+      "unit": "none",
+      "caption": "stock00to99"
     },
     {
       "id": "res",
@@ -98,8 +118,10 @@
         "minimum": 0,
         "maximum": 1
       },
-      "display": "percent",
-      "control": 1
+      "control": 1,
+      "slot": 7,
+      "unit": "none",
+      "caption": "stock00to99"
     }
   ],
   "presets": {
@@ -168,5 +190,53 @@
       "texts": 16,
       "palette": 16
     }
+  },
+  "savedOrder": {
+    "parameters": [
+      [
+        "st",
+        false,
+        []
+      ],
+      [
+        "red",
+        false,
+        []
+      ],
+      [
+        "ston",
+        false,
+        [
+          "off",
+          "on"
+        ]
+      ],
+      [
+        "tune",
+        false,
+        []
+      ],
+      [
+        "empty5",
+        true,
+        []
+      ],
+      [
+        "empty6",
+        true,
+        []
+      ],
+      [
+        "empty7",
+        true,
+        []
+      ],
+      [
+        "res",
+        false,
+        []
+      ]
+    ],
+    "shift": []
   }
 }

@@ -1,6 +1,6 @@
 #pragma once
 // VO-6: the sound, a module any engine can hold (docs/VOICES.md).
-#include <opxy/audio.hpp>
+#include <opxy/hardware/AudioFormat.hpp>
 #include "md_dsp.hpp"
 
 // MNM VO-6: the Monomachine's formant voice, written from scratch in fixed point

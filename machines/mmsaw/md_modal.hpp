@@ -10,7 +10,7 @@
 // noise), multiplies it by its level in 16 bits (a plain integer product, no
 // Q31 multiply), and its level and pitch move in straight lines across a
 // block, planned once per block from a per-sample decay.
-#include <opxy/audio.hpp>
+#include <opxy/hardware/AudioFormat.hpp>
 #include "md_dsp.hpp"
 
 namespace md_mmsaw {} namespace md = md_mmsaw; namespace md_mmsaw {

@@ -27,8 +27,8 @@ inline void display_reset(DisplayState& state) {
     state.shown = 0;
 }
 
-inline void display(DisplayState& state, const opxy::draw::Input& input, Frame& frame) {
-    const u32 selected = input.model < kit::models ? input.model : 0;
+inline void display(DisplayState& state, const opxy::KitScreenInput& input, Frame& frame) {
+    const u32 selected = input.model() < kit::models ? input.model() : 0;
     // A view keeps a path whose key is unchanged, and the key comes from its
     // values: another machine's outline can carry the same key. A new machine
     // starts its paths afresh (begin shapes each again).
@@ -38,9 +38,9 @@ inline void display(DisplayState& state, const opxy::draw::Input& input, Frame& 
     }
     md::view::begin(frame, input);
     state.hit.update(input);
-    const md::view::Moment moment = {state.hit.age, input.reduced_motion, state.hit.quiet};
+    const md::view::Moment moment = {state.hit.age, input.reducedMotion(), state.hit.quiet};
     i32 own[8];
-    kit::controls(selected, input.slots, own);
+    kit::controls(selected, input.slots().data(), own);
     for (u32 m = 0; m < kit::models; ++m)
         if (m != selected) md::rig::hide_all(frame, art::members, art::machines[m]);
     md::rig::draw(frame, art::parts, art::effects, art::members, art::machines[selected], own, moment,
@@ -93,29 +93,29 @@ inline void display(DisplayState& state, const opxy::draw::Input& input, Frame& 
     char values[8][opxy::draw::header_capacity];
     for (u32 i = 0; i < 8; ++i) {
         titles[i] = kit::model[selected].labels[i];
-        if (titles[i][0]) md::view::value127(values[i], opxy::draw::header_capacity, input.slots[i]);
+        if (titles[i][0]) md::view::value127(values[i], opxy::draw::header_capacity, input.slots()[i]);
         else opxy::draw::copy(values[i], opxy::draw::header_capacity, " ");   // the stock header's blank
     }
-    if (input.shift) {
+    if (input.isShiftHeld()) {
         // The key's own pan, -100..100 with 0 centred, and level in dB; and
         // its sends: TRK follows the track's, else the key's own 0..100 percent.
         char pan[8], level[8], sends[2][4];
-        signed_text(pan, sizeof(pan), input.pan, "");
-        signed_text(level, sizeof(level), input.level, "dB");
+        signed_text(pan, sizeof(pan), input.pan(), "");
+        signed_text(level, sizeof(level), input.level(), "dB");
         for (u32 s = 0; s < 2; ++s) {
             // SDK 1.15: 0 follows the track's send (TRK), else the key's percent + 1.
-            const i32 percent = input.pad[2 + s] - 1;
+            const i32 percent = input.pad(2 + s) - 1;
             if (percent >= 0) signed_text(sends[s], sizeof(sends[s]), percent > 100 ? 100 : percent, "");
             else opxy::draw::copy(sends[s], sizeof(sends[s]), "TRK");
         }
         static const char* const shift_titles[2][4] = {{"MACHINE", "CHOKE", "PAN", "LEVEL"}, {"FILTER", "SRR", "FX I", "FX II"}};
-        const char* const shift_values[2][4] = {{kit::model[selected].name, chokes[input.choices[2] & 3u], pan, level}, {kit::filter_text[md::clamp(input.pad[0], -16, 15) + 16], kit::srr_text[md::clamp(input.pad[1], 0, 15)], sends[0], sends[1]}};
+        const char* const shift_values[2][4] = {{kit::model[selected].name, chokes[input.choice(2) & 3u], pan, level}, {kit::filter_text[md::clamp(input.pad(0), -16, 15) + 16], kit::srr_text[md::clamp(input.pad(1), 0, 15)], sends[0], sends[1]}};
         for (u32 line = 0; line < 2; ++line)
             for (u32 c = 0; c < 4; ++c) {
                 titles[4 * line + c] = shift_titles[line][c];
                 opxy::draw::copy(values[4 * line + c], opxy::draw::header_capacity, shift_values[line][c]);
             }
-        titles[0] = kit::families[input.choices[0] < kit::family_count ? input.choices[0] : 0];
+        titles[0] = kit::families[input.choice(0) < kit::family_count ? input.choice(0) : 0];
     }
     opxy::draw::page_header(state.header, input, frame, titles, values, header_node);
 }

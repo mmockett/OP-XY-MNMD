@@ -149,7 +149,7 @@ int main() {
             input.model = m;
             for (opxy::u32 i = 0; i < 4; ++i) input.shown[i] = static_cast<opxy::u8>(page * 4 + i);
             mdkit::display_reset(state);
-            mdkit::display(state, input, frame);
+            mdkit::display(state, opxy::KitScreenInput{input, false, {}, {}, {}}, frame);
             for (opxy::u32 i = 0; i < 4; ++i) {
                 const bool named = mdkit::parameter_name(m, page * 4 + i)[0] != 0;
                 const char* shown = frame.header[i];

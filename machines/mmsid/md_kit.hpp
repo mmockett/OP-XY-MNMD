@@ -1,7 +1,7 @@
 #pragma once
 // Notes as keys: the pitch the voices are voiced at, and the key of 24 a note
 // plays (the drum kits' keys, and DPRO-BBOX's slices).
-#include <opxy/audio.hpp>
+#include <opxy/hardware/AudioFormat.hpp>
 #include "md_dsp.hpp"
 #include "md_tables.hpp"
 

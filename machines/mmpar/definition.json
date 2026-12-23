@@ -1,5 +1,5 @@
 {
-  "schema": 1,
+  "schema": 2,
   "id": "mmpar",
   "name": "FM PAR",
   "press": "page",
@@ -11,33 +11,107 @@
       "mapping": {
         "kind": "enum",
         "labels": [
-          "1:64",
-          "1:32",
-          "1:16",
-          "3:32",
-          "1:8",
-          "5:32",
-          "3:16",
-          "1:4",
-          "5:16",
-          "3:8",
-          "7:16",
-          "1:2",
-          "5:8",
-          "3:4",
-          "7:8",
-          "1",
-          "1.25",
-          "1.5",
-          "1.75",
-          "2",
-          "2.5",
-          "3",
-          "3.5",
-          "4"
+          {
+            "id": "choice0",
+            "label": "1:64"
+          },
+          {
+            "id": "choice1",
+            "label": "1:32"
+          },
+          {
+            "id": "choice2",
+            "label": "1:16"
+          },
+          {
+            "id": "choice3",
+            "label": "3:32"
+          },
+          {
+            "id": "choice4",
+            "label": "1:8"
+          },
+          {
+            "id": "choice5",
+            "label": "5:32"
+          },
+          {
+            "id": "choice6",
+            "label": "3:16"
+          },
+          {
+            "id": "choice7",
+            "label": "1:4"
+          },
+          {
+            "id": "choice8",
+            "label": "5:16"
+          },
+          {
+            "id": "choice9",
+            "label": "3:8"
+          },
+          {
+            "id": "choice10",
+            "label": "7:16"
+          },
+          {
+            "id": "choice11",
+            "label": "1:2"
+          },
+          {
+            "id": "choice12",
+            "label": "5:8"
+          },
+          {
+            "id": "choice13",
+            "label": "3:4"
+          },
+          {
+            "id": "choice14",
+            "label": "7:8"
+          },
+          {
+            "id": "choice15",
+            "label": "1"
+          },
+          {
+            "id": "choice16",
+            "label": "1.25"
+          },
+          {
+            "id": "choice17",
+            "label": "1.5"
+          },
+          {
+            "id": "choice18",
+            "label": "1.75"
+          },
+          {
+            "id": "choice19",
+            "label": "2"
+          },
+          {
+            "id": "choice20",
+            "label": "2.5"
+          },
+          {
+            "id": "choice21",
+            "label": "3"
+          },
+          {
+            "id": "choice22",
+            "label": "3.5"
+          },
+          {
+            "id": "choice23",
+            "label": "4"
+          }
         ]
       },
-      "display": "enum"
+      "slot": 0,
+      "unit": "none",
+      "caption": "enumLabel"
     },
     {
       "id": "p1env",
@@ -48,7 +122,9 @@
         "minimum": 0,
         "maximum": 1
       },
-      "display": "percent"
+      "slot": 1,
+      "unit": "none",
+      "caption": "stock00to99"
     },
     {
       "id": "p2frq",
@@ -57,33 +133,107 @@
       "mapping": {
         "kind": "enum",
         "labels": [
-          "1:64",
-          "1:32",
-          "1:16",
-          "3:32",
-          "1:8",
-          "5:32",
-          "3:16",
-          "1:4",
-          "5:16",
-          "3:8",
-          "7:16",
-          "1:2",
-          "5:8",
-          "3:4",
-          "7:8",
-          "1",
-          "1.25",
-          "1.5",
-          "1.75",
-          "2",
-          "2.5",
-          "3",
-          "3.5",
-          "4"
+          {
+            "id": "choice0",
+            "label": "1:64"
+          },
+          {
+            "id": "choice1",
+            "label": "1:32"
+          },
+          {
+            "id": "choice2",
+            "label": "1:16"
+          },
+          {
+            "id": "choice3",
+            "label": "3:32"
+          },
+          {
+            "id": "choice4",
+            "label": "1:8"
+          },
+          {
+            "id": "choice5",
+            "label": "5:32"
+          },
+          {
+            "id": "choice6",
+            "label": "3:16"
+          },
+          {
+            "id": "choice7",
+            "label": "1:4"
+          },
+          {
+            "id": "choice8",
+            "label": "5:16"
+          },
+          {
+            "id": "choice9",
+            "label": "3:8"
+          },
+          {
+            "id": "choice10",
+            "label": "7:16"
+          },
+          {
+            "id": "choice11",
+            "label": "1:2"
+          },
+          {
+            "id": "choice12",
+            "label": "5:8"
+          },
+          {
+            "id": "choice13",
+            "label": "3:4"
+          },
+          {
+            "id": "choice14",
+            "label": "7:8"
+          },
+          {
+            "id": "choice15",
+            "label": "1"
+          },
+          {
+            "id": "choice16",
+            "label": "1.25"
+          },
+          {
+            "id": "choice17",
+            "label": "1.5"
+          },
+          {
+            "id": "choice18",
+            "label": "1.75"
+          },
+          {
+            "id": "choice19",
+            "label": "2"
+          },
+          {
+            "id": "choice20",
+            "label": "2.5"
+          },
+          {
+            "id": "choice21",
+            "label": "3"
+          },
+          {
+            "id": "choice22",
+            "label": "3.5"
+          },
+          {
+            "id": "choice23",
+            "label": "4"
+          }
         ]
       },
-      "display": "enum"
+      "slot": 2,
+      "unit": "none",
+      "caption": "enumLabel"
     },
     {
       "id": "p2env",
@@ -94,7 +244,9 @@
         "minimum": 0,
         "maximum": 1
       },
-      "display": "percent"
+      "slot": 3,
+      "unit": "none",
+      "caption": "stock00to99"
     },
     {
       "id": "p3frq",
@@ -103,34 +255,108 @@
       "mapping": {
         "kind": "enum",
         "labels": [
-          "1:64",
-          "1:32",
-          "1:16",
-          "3:32",
-          "1:8",
-          "5:32",
-          "3:16",
-          "1:4",
-          "5:16",
-          "3:8",
-          "7:16",
-          "1:2",
-          "5:8",
-          "3:4",
-          "7:8",
-          "1",
-          "1.25",
-          "1.5",
-          "1.75",
-          "2",
-          "2.5",
-          "3",
-          "3.5",
-          "4"
+          {
+            "id": "choice0",
+            "label": "1:64"
+          },
+          {
+            "id": "choice1",
+            "label": "1:32"
+          },
+          {
+            "id": "choice2",
+            "label": "1:16"
+          },
+          {
+            "id": "choice3",
+            "label": "3:32"
+          },
+          {
+            "id": "choice4",
+            "label": "1:8"
+          },
+          {
+            "id": "choice5",
+            "label": "5:32"
+          },
+          {
+            "id": "choice6",
+            "label": "3:16"
+          },
+          {
+            "id": "choice7",
+            "label": "1:4"
+          },
+          {
+            "id": "choice8",
+            "label": "5:16"
+          },
+          {
+            "id": "choice9",
+            "label": "3:8"
+          },
+          {
+            "id": "choice10",
+            "label": "7:16"
+          },
+          {
+            "id": "choice11",
+            "label": "1:2"
+          },
+          {
+            "id": "choice12",
+            "label": "5:8"
+          },
+          {
+            "id": "choice13",
+            "label": "3:4"
+          },
+          {
+            "id": "choice14",
+            "label": "7:8"
+          },
+          {
+            "id": "choice15",
+            "label": "1"
+          },
+          {
+            "id": "choice16",
+            "label": "1.25"
+          },
+          {
+            "id": "choice17",
+            "label": "1.5"
+          },
+          {
+            "id": "choice18",
+            "label": "1.75"
+          },
+          {
+            "id": "choice19",
+            "label": "2"
+          },
+          {
+            "id": "choice20",
+            "label": "2.5"
+          },
+          {
+            "id": "choice21",
+            "label": "3"
+          },
+          {
+            "id": "choice22",
+            "label": "3.5"
+          },
+          {
+            "id": "choice23",
+            "label": "4"
+          }
         ]
       },
-      "display": "enum",
-      "control": 0
+      "control": 0,
+      "slot": 4,
+      "unit": "none",
+      "caption": "enumLabel"
     },
     {
       "id": "p3env",
@@ -141,8 +367,10 @@
         "minimum": 0,
         "maximum": 1
       },
-      "display": "percent",
-      "control": 1
+      "control": 1,
+      "slot": 5,
+      "unit": "none",
+      "caption": "stock00to99"
     },
     {
       "id": "tone",
@@ -153,8 +381,10 @@
         "minimum": 0,
         "maximum": 1
       },
-      "display": "percent",
-      "control": 2
+      "control": 2,
+      "slot": 6,
+      "unit": "none",
+      "caption": "stock00to99"
     },
     {
       "id": "tune",
@@ -165,8 +395,10 @@
         "minimum": 0,
         "maximum": 1
       },
-      "display": "percent",
-      "control": 3
+      "control": 3,
+      "slot": 7,
+      "unit": "none",
+      "caption": "stock00to99"
     }
   ],
   "presets": {
@@ -226,5 +458,125 @@
       "texts": 16,
       "palette": 16
     }
+  },
+  "savedOrder": {
+    "parameters": [
+      [
+        "p1frq",
+        false,
+        [
+          "choice0",
+          "choice1",
+          "choice2",
+          "choice3",
+          "choice4",
+          "choice5",
+          "choice6",
+          "choice7",
+          "choice8",
+          "choice9",
+          "choice10",
+          "choice11",
+          "choice12",
+          "choice13",
+          "choice14",
+          "choice15",
+          "choice16",
+          "choice17",
+          "choice18",
+          "choice19",
+          "choice20",
+          "choice21",
+          "choice22",
+          "choice23"
+        ]
+      ],
+      [
+        "p1env",
+        false,
+        []
+      ],
+      [
+        "p2frq",
+        false,
+        [
+          "choice0",
+          "choice1",
+          "choice2",
+          "choice3",
+          "choice4",
+          "choice5",
+          "choice6",
+          "choice7",
+          "choice8",
+          "choice9",
+          "choice10",
+          "choice11",
+          "choice12",
+          "choice13",
+          "choice14",
+          "choice15",
+          "choice16",
+          "choice17",
+          "choice18",
+          "choice19",
+          "choice20",
+          "choice21",
+          "choice22",
+          "choice23"
+        ]
+      ],
+      [
+        "p2env",
+        false,
+        []
+      ],
+      [
+        "p3frq",
+        false,
+        [
+          "choice0",
+          "choice1",
+          "choice2",
+          "choice3",
+          "choice4",
+          "choice5",
+          "choice6",
+          "choice7",
+          "choice8",
+          "choice9",
+          "choice10",
+          "choice11",
+          "choice12",
+          "choice13",
+          "choice14",
+          "choice15",
+          "choice16",
+          "choice17",
+          "choice18",
+          "choice19",
+          "choice20",
+          "choice21",
+          "choice22",
+          "choice23"
+        ]
+      ],
+      [
+        "p3env",
+        false,
+        []
+      ],
+      [
+        "tone",
+        false,
+        []
+      ],
+      [
+        "tune",
+        false,
+        []
+      ]
+    ],
+    "shift": []
   }
 }

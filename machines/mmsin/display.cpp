@@ -9,12 +9,12 @@ inline void display_reset(DisplayState& state) {
     state.hit.age = 1 << 20;
 }
 
-inline void display(DisplayState& state, const opxy::draw::Input& input, Frame& frame) {
+inline void display(DisplayState& state, const opxy::SynthScreenInput& input, Frame& frame) {
     md::view::begin(frame, input);
     state.hit.update(input);
-    const md::view::Moment moment = {state.hit.age, input.reduced_motion, state.hit.quiet, md::view::amp_of(input)};
+    const md::view::Moment moment = {state.hit.age, input.reducedMotion(), state.hit.quiet, md::view::amp_of(input)};
     i32 own[8] = {};
-    own[7] = input.slots[3];
+    own[7] = input.slots()[3];
     md::rig::draw(frame, art::parts, art::effects, art::members, art::machines[0], own, moment);
     md::gnd_sin::view(frame, own, moment);
     opxy::draw::copy(frame.header[0], opxy::draw::header_capacity, " ");

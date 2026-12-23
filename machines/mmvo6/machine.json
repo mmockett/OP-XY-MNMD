@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "sdk": "1.10",
+  "sdk": "^2.0",
   "kind": "synth",
   "description": "The Monomachine's VO-6 formant voice: vowels from two formants, twenty consonants before them, fitted to the original.",
   "presetDefaults": {

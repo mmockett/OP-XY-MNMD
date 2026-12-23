@@ -1,5 +1,5 @@
 {
-  "schema": 1,
+  "schema": 2,
   "id": "mmsid",
   "name": "SID-6581",
   "press": "page",
@@ -13,7 +13,9 @@
         "minimum": 0,
         "maximum": 1
       },
-      "display": "percent"
+      "slot": 0,
+      "unit": "none",
+      "caption": "stock00to99"
     },
     {
       "id": "pwad",
@@ -24,7 +26,9 @@
         "minimum": 0,
         "maximum": 1
       },
-      "display": "percent"
+      "slot": 1,
+      "unit": "none",
+      "caption": "stock00to99"
     },
     {
       "id": "pwrs",
@@ -33,11 +37,19 @@
       "mapping": {
         "kind": "enum",
         "labels": [
-          "OFF",
-          "ON"
+          {
+            "id": "off",
+            "label": "OFF"
+          },
+          {
+            "id": "on",
+            "label": "ON"
+          }
         ]
       },
-      "display": "enum"
+      "slot": 2,
+      "unit": "none",
+      "caption": "enumLabel"
     },
     {
       "id": "wave",
@@ -46,14 +58,31 @@
       "mapping": {
         "kind": "enum",
         "labels": [
-          "TRI",
-          "SAW",
-          "PULS",
-          "MIX",
-          "NOIS"
+          {
+            "id": "tri",
+            "label": "TRI"
+          },
+          {
+            "id": "saw",
+            "label": "SAW"
+          },
+          {
+            "id": "puls",
+            "label": "PULS"
+          },
+          {
+            "id": "mix",
+            "label": "MIX"
+          },
+          {
+            "id": "nois",
+            "label": "NOIS"
+          }
         ]
       },
-      "display": "enum"
+      "slot": 3,
+      "unit": "none",
+      "caption": "enumLabel"
     },
     {
       "id": "mod",
@@ -62,14 +91,28 @@
       "mapping": {
         "kind": "enum",
         "labels": [
-          "OFF",
-          "RING",
-          "SYNC",
-          "R+S"
+          {
+            "id": "off",
+            "label": "OFF"
+          },
+          {
+            "id": "ring",
+            "label": "RING"
+          },
+          {
+            "id": "sync",
+            "label": "SYNC"
+          },
+          {
+            "id": "rS",
+            "label": "R+S"
+          }
         ]
       },
-      "display": "enum",
-      "control": 0
+      "control": 0,
+      "slot": 4,
+      "unit": "none",
+      "caption": "enumLabel"
     },
     {
       "id": "msrc",
@@ -78,12 +121,20 @@
       "mapping": {
         "kind": "enum",
         "labels": [
-          "MFRQ",
-          "PRCH"
+          {
+            "id": "mfrq",
+            "label": "MFRQ"
+          },
+          {
+            "id": "prch",
+            "label": "PRCH"
+          }
         ]
       },
-      "display": "enum",
-      "control": 1
+      "control": 1,
+      "slot": 5,
+      "unit": "none",
+      "caption": "enumLabel"
     },
     {
       "id": "mfrq",
@@ -94,8 +145,10 @@
         "minimum": 0,
         "maximum": 1
       },
-      "display": "percent",
-      "control": 2
+      "control": 2,
+      "slot": 6,
+      "unit": "none",
+      "caption": "stock00to99"
     },
     {
       "id": "tune",
@@ -106,8 +159,10 @@
         "minimum": 0,
         "maximum": 1
       },
-      "display": "percent",
-      "control": 3
+      "control": 3,
+      "slot": 7,
+      "unit": "none",
+      "caption": "stock00to99"
     }
   ],
   "presets": {
@@ -197,5 +252,67 @@
       "texts": 16,
       "palette": 16
     }
+  },
+  "savedOrder": {
+    "parameters": [
+      [
+        "pw",
+        false,
+        []
+      ],
+      [
+        "pwad",
+        false,
+        []
+      ],
+      [
+        "pwrs",
+        false,
+        [
+          "off",
+          "on"
+        ]
+      ],
+      [
+        "wave",
+        false,
+        [
+          "tri",
+          "saw",
+          "puls",
+          "mix",
+          "nois"
+        ]
+      ],
+      [
+        "mod",
+        false,
+        [
+          "off",
+          "ring",
+          "sync",
+          "rS"
+        ]
+      ],
+      [
+        "msrc",
+        false,
+        [
+          "mfrq",
+          "prch"
+        ]
+      ],
+      [
+        "mfrq",
+        false,
+        []
+      ],
+      [
+        "tune",
+        false,
+        []
+      ]
+    ],
+    "shift": []
   }
 }

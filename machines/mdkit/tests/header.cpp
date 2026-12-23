@@ -39,7 +39,7 @@ void show(opxy::u32 model, opxy::u32 line, bool shift, opxy::i32 pan, opxy::i32 
     input.pad[2] = static_cast<opxy::i8>(pads.fx1);
     input.pad[3] = static_cast<opxy::i8>(pads.fx2);
     mdkit::display_reset(state);
-    mdkit::display(state, input, frame);
+    mdkit::display(state, opxy::KitScreenInput{input, false, {}, {}, {}}, frame);
 }
 
 void expect(const char* what, const char* shown, const char* wanted) {

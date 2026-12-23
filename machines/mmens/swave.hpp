@@ -14,7 +14,8 @@
 // sines one and two octaves down, SUBX a saw an octave down. ENS plays the
 // main oscillator and up to three more at PCH2..4's intervals, each with a
 // chorus of two drifting copies.
-#include <opxy/audio.hpp>
+#include <opxy/hardware/AudioFormat.hpp>
+#include <opxy_generated/mmens/parameters.hpp>
 #include "md_dsp.hpp"
 
 namespace md_mmens {} namespace md = md_mmens; namespace md_mmens {
@@ -265,7 +266,8 @@ struct State {
     u32 fresh;
 };
 namespace {
-enum { PCH2, PCH3, PCH4, WAVE, PW, CHRL, CHRW, TUNE };
+using mmens::params::Id;
+constexpr Id pitches[] = {Id::Pch2, Id::Pch3, Id::Pch4};
 // PCH2..4: 33 steps of an interval from the main oscillator, sorted, about 4
 // values each: -12 .. +12 semitones with the just 6:5, 5:4, 4:3 and 3:2 either
 // way beside the tempered ones, and off at 61..63 (reference/fit_swave.py).
@@ -314,18 +316,20 @@ inline void render(State& voice, Common&, opxy::Output output, const i32* p, opx
         voice.half = 0;
         voice.fresh = 0;
     }
-    const u32 main = swave::base(pitch, p, TUNE);
+    const mmens::params::Values controls{p};
+    // Preserve the signed tuning word before subtraction of the centre value.
+    const u32 main = swave::base(pitch, p, static_cast<int>(Id::Tune));
     // The chorus's detune now: a triangle of the drift.
     const u32 tri = voice.drift < 0x80000000u ? voice.drift : 0u - voice.drift;   // 0 .. 2^31
     voice.drift += drift_per_block;
-    const i32 spread = chorus_low + multiply(md::positive(p[CHRW]), chorus_span)
+    const i32 spread = chorus_low + multiply(controls.chrw().toQ31(), chorus_span)
                      + multiply(static_cast<i32>(tri) - 0x40000000, drift_depth * 2);
     u32 inc[4][3];
     unsigned voices = 0;
     for (unsigned v = 0; v < 4; ++v) {
         u32 at = main;
         if (v) {
-            const unsigned s = step_of[static_cast<u32>(md::positive(p[PCH2 + v - 1])) >> 24];
+            const unsigned s = step_of[static_cast<u32>(controls.normalized(pitches[v - 1]).toQ31()) >> 24];
             if (s == off_step) continue;
             at = md::transpose(main, interval[s]);
         }
@@ -335,13 +339,13 @@ inline void render(State& voice, Common&, opxy::Output output, const i32* p, opx
         ++voices;
     }
     // The pulse's duty, of the octave-down cycle.
-    u32 pw = static_cast<u32>(md::positive(p[PW])) >> 24;
+    u32 pw = static_cast<u32>(controls.pw().toQ31()) >> 24;
     if (pw > 64) pw = 128 - pw;
     const u32 width = duty_low + pw * duty_step;
     const i32 dent = swave::tracking(main, dent_ratio);
-    const i32 w = md::positive(p[WAVE]);
+    const i32 w = controls.wave().toQ31();
     const i32 saw_part = md::one - w, pulse_part = multiply(w, pulse_level);
-    const i32 chorus = md::positive(p[CHRL]);
+    const i32 chorus = controls.chrl().toQ31();
     const i32 dry = md::one - chorus, wet = multiply(chorus, wet_level);
     // Each copy's saw and pulse weights; a silent copy is skipped.
     const i32 saw_of[3] = {multiply(saw_part, dry), multiply(saw_part, wet), multiply(saw_part, wet)};

@@ -58,7 +58,7 @@ struct Pen {
 
 // Writes a pen into a path about (ox, oy) on the stage at scale 2 and shows it.
 template <class F>
-inline void commit(F& frame, u32 path, const Pen& pen, i32 ox, i32 oy, u32 key, u32 tone, Paint paint = stroke) {
+inline void commit(F& frame, u32 path, const Pen& pen, i32 ox, i32 oy, u32 key, u32 tone, Paint paint = Paint::stroke) {
     typename F::path_type& out = frame.paths[path];
     if (out.key != key && pen.n) {
         Point points[64];
@@ -381,6 +381,7 @@ namespace swave_ens {
 template <class F>
 inline void view(F& frame, const i32* s, const view::Moment& m) {
     using namespace swave_view;
+    const mmens::params::Values controls{s};
     // The voices' semitones, rounded; the chord sits an octave up when a voice is below the main one.
     static const signed char semis[33] = {-12, -11, -10, -9, -8, -7, -7, -6, -5, -5, -4, -4, -3, -3, -2, -1,
                                           0, 1, 2, 3, 3, 4, 4, 5, 5, 6, 7, 7, 8, 9, 10, 11, 12};
@@ -389,7 +390,7 @@ inline void view(F& frame, const i32* s, const view::Moment& m) {
     lit[count++] = 0;
     bool below = false;
     for (u32 v = 0; v < 3; ++v) {
-        const unsigned step = md::swave_ens::step_of[v127(s[v])];
+        const unsigned step = md::swave_ens::step_of[v127(controls.normalized(pitches[v]).toQ31())];
         if (step == md::swave_ens::off_step) continue;
         lit[count++] = semis[step];
         below = below || semis[step] < 0;
@@ -407,10 +408,10 @@ inline void view(F& frame, const i32* s, const view::Moment& m) {
     // the chorus's copies above and below, a little wider and narrower. CHRL
     // fades the sound into the copies, so they part from the wave and brighten
     // with it, from nothing at 0; CHRW spreads them further.
-    u32 pw = v127(s[4]);
+    u32 pw = v127(controls.pw().toQ31());
     if (pw > 64) pw = 128 - pw;
     const u32 duty = (2684355u + pw * 2055209u) >> 4;   // of the octave-down cycle, Q24
-    const i32 wv = get(s, 3), cl = get(s, 5), cw = get(s, 6);
+    const i32 wv = controls.wave().toQ31(), cl = controls.chrl().toQ31(), cw = controls.chrw().toQ31();
     const i32 d = multiply(cw, 0x051eb852);             // the design's 0.04 cw
     // Each wave on its own path, drawn out and back over itself, so no stroke joins two of them.
     // While a note plays the wave breathes and the copies sway in to it and back
@@ -424,13 +425,13 @@ inline void view(F& frame, const i32* s, const view::Moment& m) {
     const u32 paths[3] = {view::comb, view::extra, view::wave};
     const bool chorus = apart >= unit;   // nearer than a pixel they only thicken the wave
     const u32 copies = cl < 0x20000000 ? view::faint : cl < 0x50000000 ? view::dim : view::dash;
-    u32 key = md::live::mix(md::live::mix(0x51a7e002u, wv), s[4]);
-    key = md::live::mix(md::live::mix(md::live::mix(key, s[7]), tall), cw);
+    u32 key = md::live::mix(md::live::mix(0x51a7e002u, wv), s[static_cast<u32>(Id::Pw)]);
+    key = md::live::mix(md::live::mix(md::live::mix(key, s[static_cast<u32>(Id::Tune)]), tall), cw);
     for (u32 k = 0; k < 3; ++k) {
         if (k && !chorus) break;
         Pen pen;
         pen.n = 0;
-        ens_wave(pen, ys[k], tall, ds[k], duty, wv, v127(s[7]));
+        ens_wave(pen, ys[k], tall, ds[k], duty, wv, v127(controls.tune().toQ31()));
         const Pen out = pen;
         pen.back(out);
         commit(frame, paths[k], pen, 365, 78, md::live::sealed(md::live::mix(key, static_cast<i32>(k) + (k ? apart : 0))), k ? copies : view::line);

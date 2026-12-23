@@ -13,7 +13,7 @@
 // TRX-OH has its own, longer holds and a slower fall. A closed hat chokes the open
 // ones, on any voice of the engine. The oscillators run free, so no two hits are
 // alike. The Machinedrum's hats have no pitch; here the key transposes the lines.
-#include <opxy/audio.hpp>
+#include <opxy/hardware/AudioFormat.hpp>
 #include "md_dsp.hpp"
 
 namespace md_mdkit {} namespace md = md_mdkit; namespace md_mdkit {
