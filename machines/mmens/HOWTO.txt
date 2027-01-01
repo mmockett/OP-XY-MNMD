@@ -1,0 +1,1 @@
+Instrument > Shift + M1. Hold a single note. Use PCH2, PCH3 and PCH4 to tune the extra voices into a chord. Change WAVE and try PW on a pulse sound. Use TUNE to fit the result to your track.
